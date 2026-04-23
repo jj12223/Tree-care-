@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bonsai Manager (Wisteria + Flame)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: Arial; padding: 15px; background:#f5f5f5; }
+h2 { text-align:center; }
+.card { border-radius:12px; padding:12px; margin:12px 0; color:white;}
+.wisteria { background:#7b3fbf; } /* purple */
+.flame { background:#d62828; }   /* red */
+.general { background:#1d4ed8; } /* blue */
+button { padding:10px; margin:5px; }
+</style>
+</head>
+<body>
+
+<h2>🌳 Bonsai Manager</h2>
+
+<div class="card general">
+<h3>🔵 General Care</h3>
+<ul>
+<li>Check soil daily (top 2 inches)</li>
+<li>Adjust watering based on weather</li>
+<li>Fertilize only during active growth</li>
+</ul>
+</div>
+
+<div class="card wisteria">
+<h3>🟣 Wisteria Care</h3>
+<ul>
+<li>Prefers deep watering when dry</li>
+<li>Strong growth → allow long shoots</li>
+<li>Repot when roots fill pot</li>
+</ul>
+</div>
+
+<div class="card flame">
+<h3>🔴 Flame Tree Care</h3>
+<ul>
+<li>Needs warmth (protect below ~5°C)</li>
+<li>Water less in cold weather</li>
+<li>Fast growth in heat → fertilize more</li>
+</ul>
+</div>
+
+<div class="card general">
+<h3>Daily Check</h3>
+<button onclick="runCheck()">Run Check</button>
+<pre id="result"></pre>
+</div>
+
+<script>
+function runCheck(){
+    let result="";
+
+    let soil = confirm("Is soil dry?");
+    let cold = confirm("Is it cold (below ~5°C)?");
+    let hot = confirm("Is it warm/sunny?");
+
+    result += "🔵 GENERAL\n";
+    if(soil) result += "💧 Water if warm\n";
+    else result += "🚫 Skip watering\n";
+
+    if(cold) result += "❄️ Reduce watering\n";
+
+    result += "\n🟣 WISTERIA\n";
+    if(soil && hot) result += "💧 Deep water\n";
+    if(!soil) result += "🚫 Skip\n";
+    result += "🌿 Let it grow freely\n";
+
+    result += "\n🔴 FLAME TREE\n";
+    if(cold) result += "❄️ PROTECT (very important)\n";
+    if(soil && hot) result += "💧 Water + fertilize\n";
+    if(!soil) result += "🚫 Skip\n";
+
+    document.getElementById("result").innerText = result;
+}
+</script>
+
+</body>
+</html>
